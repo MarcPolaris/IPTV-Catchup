@@ -1,0 +1,34 @@
+{
+  "config": {
+    "flow_title": "IPTV Catchup",
+    "step": {
+      "user": {
+        "title": "IPTV Catchup 连接设置",
+        "description": "填写旁路由上 IPTV Catchup 的访问地址（如 192.168.2.2，端口 5142）。",
+        "data": {
+          "name": "实例名称",
+          "host": "IPTV Catchup 地址（IP 或域名）",
+          "port": "端口"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 IPTV Catchup，请检查地址、端口与网络"
+    },
+    "abort": {
+      "already_configured": "该 IPTV Catchup 实例已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "IPTV Catchup 选项",
+        "description": "保存后立即重载生效。",
+        "data": {
+          "status_interval": "状态轮询间隔（秒）",
+          "status_url": "状态地址（默认 /api/status）"
+        }
+      }
+    }
+  }
+}
