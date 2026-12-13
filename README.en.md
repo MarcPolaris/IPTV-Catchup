@@ -7,7 +7,7 @@
 
 *Status monitoring · service control · per-client streams*
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=IPTV-Catchup&category=integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-41BDF5.svg)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/github/v/release/MarcPolaris/IPTV-Catchup)](https://github.com/MarcPolaris/IPTV-Catchup/releases)
 
@@ -48,10 +48,39 @@ entity) and are removed from the registry when the device stops streaming.
 
 ### Installation
 
-**HACS**: HACS → Integrations → ⋮ → Custom repositories → `MarcPolaris/IPTV-Catchup`,
-category "Integration" → install, then restart Home Assistant.
+**Marketplace (recommended)**
 
-**Manual**: copy `custom_components/iptv_catchup` into `config/custom_components/` and restart.
+[![Open in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=IPTV-Catchup&category=integration)
+
+Home Assistant 2026.11 replaced HACS with the built-in **Marketplace**. This repository is not in the default catalog, so add it by link:
+
+1. **Settings → Marketplace → Add from link** (top right).
+2. Paste `https://github.com/MarcPolaris/IPTV-Catchup`. The content type is detected as **Integration**; pick it manually if the dialog asks.
+3. Open the repository and select **Install**.
+4. If Home Assistant asks for a restart, restart from the repair, then add the integration under **Settings → Devices & services**.
+
+Already on HACS? Nothing to do - HACS content and custom repositories are migrated automatically when Home Assistant upgrades to 2026.11 or newer.
+
+<details>
+<summary>Home Assistant 2026.10 and older (HACS)</summary>
+
+1. HACS → ⋮ → **Custom repositories** → add `https://github.com/MarcPolaris/IPTV-Catchup`, category **Integration**.
+2. Search for **IPTV Catchup** and install it.
+3. Restart Home Assistant.
+
+</details>
+
+**Manual**
+
+Copy `custom_components/iptv_catchup` into `config/custom_components/` and restart. A manual install gets no update notifications.
+
+#### Updating
+
+The Marketplace creates an update entity for this repository. New versions show up under **Settings → Updates** together with their release notes; after updating an integration, restart Home Assistant to apply it.
+
+#### Removing
+
+Open the repository page in the Marketplace, select the three-dot menu → **Uninstall**. If the integration is still configured, remove its entry under **Settings → Devices & services** first, or use **Delete and uninstall**.
 
 ### Configuration
 
