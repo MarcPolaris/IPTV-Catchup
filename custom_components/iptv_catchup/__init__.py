@@ -31,7 +31,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """装载集成。首轮状态拉取失败也继续装载，后台按周期自动重试。"""
+    """装载集成。首轮拉不到状态就交给 HA 退避重试，而不是「装载成功但实体全不可用」。"""
     host = entry.data[CONF_HOST]
     port = entry.data.get(CONF_PORT, DEFAULT_PORT)
     base_url = build_base_url(host, port)
@@ -39,10 +39,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     interval = entry.options.get(CONF_STATUS_INTERVAL, DEFAULT_STATUS_INTERVAL)
 
     coord = IptvCatchupCoordinator(hass, status_url, interval, base_url)
-    try:
-        await coord.async_config_entry_first_refresh()
-    except Exception as err:  # noqa: BLE001 - 服务临时离线不阻塞装载
-        _LOGGER.warning("IPTV Catchup 首轮状态刷新失败（后台继续重试）: %s", err)
+    # 协调器拉取失败抛 UpdateFailed，async_config_entry_first_refresh 会转成
+    # ConfigEntryNotReady：HA 自动退避重试，地址填错也能在集成页看到失败原因
+    await coord.async_config_entry_first_refresh()
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {"coordinator": coord}
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))

@@ -107,4 +107,4 @@ jobs:
           target_commitish: ${{ github.sha }}
           draft: true
           body_path: release_notes.md
-          files: istoreos_router-${{ steps.version.outputs.tag }}.zip
+          files: iptv_catchup-${{ steps.version.outputs.tag }}.zip

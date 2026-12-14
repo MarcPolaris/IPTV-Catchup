@@ -100,7 +100,7 @@ lines.extend(
         "",
         "## English",
         "",
-        f"ZTE router integration for Home Assistant, version {VERSION}.",
+        f"IPTV Catchup integration for Home Assistant, version {VERSION}.",
         "",
     ]
 )

@@ -41,16 +41,18 @@ def _list(v: Any) -> list:
     return v if isinstance(v, list) else []
 
 
-def fmt_duration(seconds: int | float | None) -> str:
-    """秒 -> 3天 5小时 / 5小时 / 23分钟。
+def fmt_duration(seconds: int | float | None) -> str | None:
+    """秒 -> 3天 5小时 / 5小时 / 23分钟；拿不到秒数时返回 None（实体显示「未知」）。
 
     不输出秒：轮询每秒一次，带秒会让实体状态一直跳；
     超过一天按「天 + 小时」显示，状态每小时才变一次。
     """
+    if seconds is None:
+        return None
     try:
-        s = max(0, int(seconds or 0))
+        s = max(0, int(seconds))
     except (TypeError, ValueError):
-        return "0 分钟"
+        return None
     d, rem = divmod(s, 86400)
     h, rem = divmod(rem, 3600)
     m = rem // 60
