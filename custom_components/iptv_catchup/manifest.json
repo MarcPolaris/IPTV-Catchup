@@ -1,6 +1,9 @@
 {
   "domain": "iptv_catchup",
   "name": "IPTV Catchup",
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
   "codeowners": [
     "@marcpolaris"
   ],
